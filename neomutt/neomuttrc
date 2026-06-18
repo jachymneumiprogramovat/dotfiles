@@ -148,6 +148,8 @@ set display_filter=""
 set text_flowed=no
 
 
+macro compose A "<shell-escape>~/.config/neomutt/file-picker.sh<enter><enter-command>source /tmp/neomutt_attach_cmds_${USER}<enter>" "Attach files with Ranger"
+
 set imap_peek=yes
 set imap_fetch_chunk_size=0
 # set imap_headers_only=yes
