@@ -41,14 +41,14 @@ bind editor <delete> delete-char
 
 # Identity
 set from = "jachym.lowenhoffer@gmail.com"
-set realname = "Kouleslav"
+set realname = "Jáchym L."
 
 set imap_list_subscribed = no
 set imap_check_subscribed = no
 set imap_passive = no
 # IMAP
 set imap_user = "jachym.lowenhoffer@gmail.com"
-set imap_pass = "aegx bewp agpy xuvr"
+set imap_pass = "djms pjdn vrem bbyi"
 set imap_keepalive = 300
 set folder = "imaps://imap.gmail.com:993"
 set spoolfile = "+INBOX"
@@ -57,7 +57,7 @@ set record = "+[Gmail]/Odeslaná pošta"
 
 # SMTP
 set smtp_url = "smtps://jachym.lowenhoffer@gmail.com@smtp.gmail.com:465/"
-set smtp_pass = "aegx bewp agpy xuvr"
+set smtp_pass = "djms pjdn vrem bbyi"
 set smtp_authenticators = "login"
 
 # TLS
