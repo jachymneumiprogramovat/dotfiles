@@ -1,0 +1,18 @@
+# Identity
+set from = "jachym.lowenhoffer@gmail.com"
+set realname = "Jáchym L."
+
+set imap_list_subscribed = no
+set imap_check_subscribed = no
+set imap_passive = no
+# IMAP
+set imap_user = "jachym.lowenhoffer@gmail.com"
+set imap_pass = "djms pjdn vrem bbyi"
+set imap_keepalive = 300
+set folder = "imaps://imap.gmail.com:993"
+set spoolfile = "+INBOX"
+
+set record = "+[Gmail]/Odeslaná pošta"
+
+named-mailboxes "Personal Inbox" "imaps://imap.personal-email.com/INBOX"
+named-mailboxes "Personal Sent"   "imaps://imap.personal-email.com/+Sent"

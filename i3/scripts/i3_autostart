@@ -30,9 +30,7 @@ fi
 xfce4-power-manager &
 
 # Enable wifi card
-exec "echo "1" | sudo tee /sys/bus/pci/devices/0000:01:00.0/remove" &
 exec "sleep 2" &
-exec "echo "1" | sudo tee /sys/bus/pci/rescan" &
 
 # Enable Super Keys For Menu
 ksuperkey -e 'Super_L=Alt_L|F1' &
@@ -54,16 +52,34 @@ xsetroot -cursor_name left_ptr
 "$idir"/scripts/i3_comp
 
 
-exec sh -c 'pgrep -x spotify > /dev/null || exec spotify' &
+
+# 1. Setup monitors (Let this finish before starting graphical apps)
+mons -s
+
+# 2. Start Zen browser on workspace 1 if not already running
+if ! pgrep -x zen-bin >/dev/null; then
+    i3-msg workspace 1 &
+    setsid systemd-run --user --scope --quiet -p MemoryHigh=5G -p MemoryMax=7G zen-browser >/dev/null 2>&1 &
+    sleep 3
+fi
+
+# 3. Start Spotify if not already running
+if ! pgrep -x spotify >/dev/null; then
+    spotify &
+fi
+
+
+# Start Beeper 
+/home/jachym/beeper/* &
 
 # Start Alacritty on workspace 2 if not already running
-exec sh -c 'pgrep -x alacritty > /dev/null || (i3-msg workspace 2; exec ~/.config/i3/scripts/i3_term)' &
+if ! pgrep -x alacritty >/dev/null; then
+    i3-msg workspace 2 &
+    ~/.config/i3/scripts/i3_term &
+fi
 
-# Start Firefox on workspace 1 if not already running
-exec sh -c 'pgrep -x firefox > /dev/null || (sleep 1; i3-msg workspace 1; exec zen-browser)' &
-
-exec sh -c 'exec /home/jachym/beeper/*' &
-
+pkill -f check_mail.sh
+exec $HOME/.config/neomutt/check_mail.sh &
 
 # Start mpd
 exec mpd &

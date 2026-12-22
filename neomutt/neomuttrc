@@ -39,22 +39,39 @@ bind browser y exit
 
 bind editor <delete> delete-char
 
-# Identity
-set from = "jachym.lowenhoffer@gmail.com"
-set realname = "Jáchym L."
+set use_from      = yes
+set ssl_starttls  = yes
+set ssl_force_tls = yes
 
-set imap_list_subscribed = no
-set imap_check_subscribed = no
-set imap_passive = no
-# IMAP
-set imap_user = "jachym.lowenhoffer@gmail.com"
-set imap_pass = "djms pjdn vrem bbyi"
-set imap_keepalive = 300
-set folder = "imaps://imap.gmail.com:993"
-set spoolfile = "+INBOX"
+# 1. Personal Account
+source ~/.config/neomutt/account.personal
+named-mailboxes "Personal: INBOX" "+INBOX" "+Sent" "+Drafts" "+Trash"
+# Reset IMAP auth before any connection
+account-hook . 'unset imap_pass; unset imap_authenticators; unset imap_oauth_refresh_command'
 
-set record = "+[Gmail]/Odeslaná pošta"
+# Personal (Gmail) - IMAP auth only in account-hook
+account-hook 'imap\.gmail\.com' 'set imap_user="jachym.lowenhoffer@gmail.com" imap_pass="`pass show mail/personal`"'
+folder-hook  'imap\.gmail\.com' 'source ~/.config/neomutt/account.personal'
 
+# School (CUNI) - IMAP auth only in account-hook
+account-hook 'outlook\.office365\.com' 'set imap_user="31860163@o365.cuni.cz" imap_authenticators="xoauth2" imap_oauth_refresh_command="~/.config/neomutt/mutt_oauth2.py ~/.password-store/mail/cuni-oauth.gpg"'
+folder-hook  'outlook\.office365\.com' 'source ~/.config/neomutt/account.cuni'
+# Include the username in the mailbox URLs
+
+# named-mailboxes "School Inbox" "imaps://31860163@o365.cuni.cz@outlook.office365.com/INBOX"
+
+# 3. Default startup account
+source ~/.config/neomutt/account.personal
+# Optional: Press F2 for Personal Inbox, F3 for CUNI Inbox
+macro index,pager <f2> '<sync-mailbox><enter-command>source ~/.config/neomutt/account.personal<enter><change-folder>!<enter>'
+macro index,pager <f3> '<sync-mailbox><enter-command>source ~/.config/neomutt/account.cuni<enter><change-folder>!<enter>'
+
+# 3. Use notmuch for <Tab> address autocompletion
+set query_command = "notmuch address --format=text --output=sender --output=recipients --deduplicate=address 'name:%s*'"
+bind editor <Tab> complete-query
+
+# 4. Press 'O' in the index to sync new mail and update notmuch
+macro index O "<shell-escape>mbsync -a && notmuch new<enter>" "Sync mail with mbsync and index with notmuch"
 # SMTP
 set smtp_url = "smtps://jachym.lowenhoffer@gmail.com@smtp.gmail.com:465/"
 set smtp_pass = "djms pjdn vrem bbyi"
@@ -141,12 +158,15 @@ macro compose <F6> \
 set mailcap_path = "~/.config/neomutt/mailcap"
 bind attach <return> view-mailcap
 
+auto_view text/html text/calendar application/ics text/csv application/pdf \
+          application/vnd.openxmlformats-officedocument.spreadsheetml.sheet \
+          application/vnd.openxmlformats-officedocument.wordprocessingml.document \
+          application/vnd.oasis.opendocument.text
+
 set implicit_autoview=yes
-auto_view text/html
-alternative_order text/enriched text/plain text/html text
+alternative_order text/plain text/enriched text/html
 set display_filter=""
 set text_flowed=no
-
 
 macro compose A "<shell-escape>~/.config/neomutt/file-picker.sh<enter><enter-command>source /tmp/neomutt_attach_cmds_${USER}<enter>" "Attach files with Ranger"
 

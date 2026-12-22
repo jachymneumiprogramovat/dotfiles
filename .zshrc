@@ -2,16 +2,16 @@
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
 # Path to your Oh My Zsh installation.
-export ZSH=$HOME/.oh-my-zsh
+export ZSH=$HOME/.oh-my-zsh;
 
 # i fucking love nvim
-export EDITOR=nvim
-export VISUAL=nvim
+export EDITOR=nvim;
+export VISUAL=nvim;
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="archcraft"
+ZSH_THEME="archcraft";
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME="archcraft"
@@ -27,7 +27,7 @@ ZSH_THEME="archcraft"
 # HYPHEN_INSENSITIVE="true"
 
 # Uncomment one of the following lines to change the auto-update behavior
-zstyle ':omz:update' mode disabled  # disable automatic updates
+zstyle ':omz:update' mode disabled  # disable automatic updates;
 # zstyle ':omz:update' mode auto      # update automatically without asking
 # zstyle ':omz:update' mode reminder  # just remind me to update when it's time
 
@@ -75,7 +75,7 @@ zstyle ':omz:update' mode disabled  # disable automatic updates
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
 
-source $ZSH/oh-my-zsh.sh
+source $ZSH/oh-my-zsh.sh;
 
 # User configuration
 
@@ -124,21 +124,12 @@ rehash_precmd() {
 add-zsh-hook -Uz precmd rehash_precmd
 
 
-alias webap="cd ~/skola/maturita_ivt/webap/ && mamba activate webap"
+alias prog="cd ~/mff/druhak/programovani/"
+alias mff="cd ~/mff/druhak"
+alias numerika="cd ~/mff/druhak/numerika/"
+alias ukoly="nvim ~/mff/druhak/ukoly/mira/"
 
-alias lingebra="python ~/dotfiles/scripts/snippets.py lingebra "
-alias analyza="python ~/dotfiles/scripts/snippets.py analyza"
-alias diskretka="python ~/dotfiles/scripts/snippets.py diskretka"
-
-alias prog="cd ~/mff/programovani/letnak/"
-alias othello="nvim ~/mff/programovani/letnak/projekt/ && mamba activate othello"
-
-alias ukoly="nvim ~/mff/ukoly && cd ~/mff/ukoly/"
-
-alias obsidian="./obsidian/Obsidian-1.8.9.AppImage"
 alias beeper="~/beeper/Beeper\-4\.0\.747\.AppImage"
-
-alias vyres="python ~/seminare/ksp/ksp37/vyres.py"
 
 # omz
 alias zshconfig="nvim ~/.zshrc"
@@ -156,7 +147,14 @@ alias gcl='git clone --depth 1'
 alias gi='git init'
 alias ga='git add'
 alias koule='git commit -m'
+alias gco='git checkout'
+alias gb='git checkout -b'
 alias gp='git push origin master'
+
+neomutt() {
+    command neomutt "$@"
+    ("$HOME/.config/neomutt/check_mail.sh" --once >/dev/null 2>&1 &)
+}
 
 export PATH=/usr/local/texlive/2024/bin/x86_64-linux:$PATH
 
@@ -176,6 +174,13 @@ fi
 unset __conda_setup
 # <<< conda initialize <<<
 
+# Print unread CUNI mail alert on every new terminal
+if [ -f /tmp/cuni_unread_count ]; then
+    CUNI_UNREAD=$(cat /tmp/cuni_unread_count)
+    if [ "$CUNI_UNREAD" -gt 0 ] 2>/dev/null; then
+        echo -e "\033[1;31m[CUNI Mail]\033[0m You have \033[1;33m$CUNI_UNREAD\033[0m unread message(s)!"
+    fi
+fi
 
 # pnpm
 export PNPM_HOME="/home/jachym/.local/share/pnpm"

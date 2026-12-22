@@ -1,0 +1,20 @@
+set realname = "Jáchym L."
+set from       = "jachym.lowenhof450@student.cuni.cz"
+set imap_user  = "31860163@o365.cuni.cz"
+set folder     = "imaps://outlook.office365.com:993"
+set spool_file = "+INBOX"
+unset record
+
+# Clear plain passwords when switching from personal account:
+unset imap_pass
+unset smtp_pass
+
+# Use system mutt_oauth2.py + pass for IMAP and SMTP:
+set imap_authenticators        = "xoauth2"
+set imap_oauth_refresh_command = "~/.config/neomutt/mutt_oauth2.py ~/.password-store/mail/cuni-oauth.gpg"
+
+set smtp_url                   = "smtp://12345678@o365.cuni.cz@smtp.office365.com:587/"
+set smtp_authenticators        = "xoauth2"
+set smtp_oauth_refresh_command = "~/.config/neomutt/mutt_oauth2.py ~/.password-store/mail/cuni-oauth.gpg"
+
+named-mailboxes "School Inbox"    "imaps://outlook.office365.com/INBOX"
